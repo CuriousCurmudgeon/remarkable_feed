@@ -1,7 +1,7 @@
 defmodule RemarkableFeed.Renderer do
   @moduledoc "Typesets articles as a PDF sized for the reMarkable 2."
 
-  alias RemarkableFeed.{Html, Images, Markup}
+  alias RemarkableFeed.{Footnotes, Html, Images, Markup}
 
   @words_per_minute 230
 
@@ -29,6 +29,24 @@ defmodule RemarkableFeed.Renderer do
   }))
   #let grid-table(columns, ..cells) = text(
     size: 8pt, table(columns: columns, stroke: .4pt, align: left, ..cells))
+  #show footnote.entry: set text(size: 9.5pt)
+  #show footnote.entry: set par(leading: .6em, spacing: .8em)
+  #let note(scope, id, n, body) = [#footnote(numbering: _ => n, body)#label(scope + "-note-" + id)]
+  #let note-again(scope, id, n) = context {
+    let first = label(scope + "-note-" + id)
+    if query(first).len() == 1 { footnote(numbering: _ => n, first) } else { super(n) }
+  }
+  #let endnote-marker(scope, id, n, first) = {
+    let target = label(scope + "-end-" + id)
+    let marker = link(target)[#super(n)#small[ (p. #context counter(page).at(target).first())]]
+    if first [#box(marker)#label(scope + "-back-" + id)] else { box(marker) }
+  }
+  #let endnotes-heading = heading(level: 3, outlined: false, bookmarked: false)[Longer notes]
+  #let endnote(scope, id, n, body) = {
+    let back = label(scope + "-back-" + id)
+    let number = context if query(back).len() == 1 { link(back)[#n (p. #counter(page).at(back).first())] } else { n }
+    [#block(small[#strong(number) #body])#label(scope + "-end-" + id)]
+  }
   """
 
   @doc """
@@ -36,7 +54,9 @@ defmodule RemarkableFeed.Renderer do
   alone, so an article that can't be typeset is found before the issue is made.
   """
   def prepare(entry) do
-    tree = entry.article_html |> Html.parse() |> drop_repeated_title(entry.title)
+    tree =
+      entry.article_html |> Html.parse() |> drop_repeated_title(entry.title) |> Footnotes.place()
+
     images = Images.fetch_all(tree)
 
     article = %{
@@ -87,6 +107,7 @@ defmodule RemarkableFeed.Renderer do
     #heading(level: 1)[##{Markup.string(entry.title)}] <article-#{index}>
     #small[##{byline |> Enum.join(" · ") |> Markup.string()}]
 
+    #let scope = "article-#{index}"
     #{body}
 
     #rule

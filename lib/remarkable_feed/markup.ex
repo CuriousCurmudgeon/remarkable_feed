@@ -51,7 +51,12 @@ defmodule RemarkableFeed.Markup do
 
   def render({tag, _, c}, im) when tag in ~w(strong b), do: wrap("strong", c, im)
   def render({tag, _, c}, im) when tag in ~w(em i cite dfn var), do: wrap("emph", c, im)
-  def render({"sup", _, c}, im), do: wrap("super", c, im)
+
+  def render({"sup", _, c}, im) do
+    # A footnote marker is raised already.
+    if Enum.any?(c, &note_marker?/1), do: render(c, im), else: wrap("super", c, im)
+  end
+
   def render({"sub", _, c}, im), do: wrap("sub", c, im)
   def render({tag, _, c}, im) when tag in ~w(del s strike), do: wrap("strike", c, im)
 
@@ -93,9 +98,34 @@ defmodule RemarkableFeed.Markup do
     end
   end
 
+  # These come from `RemarkableFeed.Footnotes.place/1`. `scope` is a Typst
+  # variable that keeps the notes of one article apart from another's.
+  def render({:footnote, _, children} = note, images),
+    do: "#note(#{note_args(note)})[#{children |> render(images) |> String.trim()}]"
+
+  def render({:footnote_again, _, _} = note, _), do: "#note-again(#{note_args(note)})"
+
+  def render({:endnote_marker, _, _} = note, _),
+    do: "#endnote-marker(#{note_args(note)}, #{Html.attr(note, "first")})"
+
+  def render({:endnotes, _, notes}, images),
+    do: block("#endnotes-heading\n\n" <> render(notes, images))
+
+  def render({:endnote, _, children} = note, images),
+    do: block("#endnote(#{note_args(note)})[#{children |> render(images) |> String.trim()}]")
+
   def render({tag, _, children}, images) when tag in @blocks, do: block(render(children, images))
   def render({_, _, children}, images), do: render(children, images)
   def render(_, _), do: ""
+
+  defp note_args(note),
+    do: "scope, #{string(Html.attr(note, "id"))}, #{string(Html.attr(note, "label"))}"
+
+  defp note_marker?({tag, _, _}) when tag in [:footnote, :footnote_again, :endnote_marker],
+    do: true
+
+  defp note_marker?({_, _, children}), do: Enum.any?(children, &note_marker?/1)
+  defp note_marker?(_), do: false
 
   defp block(body), do: "\n\n#{body}\n\n"
 

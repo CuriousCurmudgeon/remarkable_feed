@@ -4,7 +4,7 @@ defmodule RemarkableFeed.Extractor do
   and from the article's page otherwise.
   """
 
-  alias RemarkableFeed.{Html, Http, Url}
+  alias RemarkableFeed.{Footnotes, Html, Http, Url}
 
   # A shorter feed body is assumed to be an excerpt.
   @min_feed_words 300
@@ -34,7 +34,10 @@ defmodule RemarkableFeed.Extractor do
   def needs_fetch?(entry, full_text),
     do: full_text == :always_fetch or not complete?(from_feed(entry))
 
-  defp from_feed(entry), do: (entry.feed_html || "") |> Html.parse() |> result(entry.url)
+  defp from_feed(entry) do
+    {tree, footnotes} = (entry.feed_html || "") |> Html.parse() |> Footnotes.take(entry.url)
+    result(tree, footnotes, entry.url)
+  end
 
   defp complete?(result), do: result.word_count >= @min_feed_words and not result.truncated
 
@@ -51,8 +54,11 @@ defmodule RemarkableFeed.Extractor do
   @doc "Extracts the article from a whole web page."
   @spec from_page(String.t(), String.t()) :: result
   def from_page(html, url) do
-    {tree, blocks} =
-      html |> LazyHTML.from_document() |> LazyHTML.to_tree() |> take_code_blocks()
+    # Readability drops ids and lists of notes, so footnotes are taken out first.
+    {tree, footnotes} =
+      html |> LazyHTML.from_document() |> LazyHTML.to_tree() |> Footnotes.take(url)
+
+    {tree, blocks} = take_code_blocks(tree)
 
     tree
     |> Html.serialise()
@@ -61,17 +67,17 @@ defmodule RemarkableFeed.Extractor do
     |> Floki.raw_html()
     |> Html.parse()
     |> put_code_blocks(blocks)
-    |> result(url)
+    |> result(footnotes, url)
   end
 
-  defp result(tree, url) do
-    tree = clean(tree, url)
-    text = Html.text(tree)
+  defp result(tree, footnotes, url) do
+    notes = Map.new(footnotes.notes, fn {id, note} -> {id, clean(note, url)} end)
+    {body, notes} = tree |> clean(url) |> Footnotes.put(%{footnotes | notes: notes})
 
     %{
-      article_html: Html.serialise(tree),
-      word_count: length(String.split(text)),
-      truncated: truncated?(text)
+      article_html: Html.serialise(body ++ notes),
+      word_count: Html.word_count(body ++ notes),
+      truncated: body |> Html.text() |> truncated?()
     }
   end
 

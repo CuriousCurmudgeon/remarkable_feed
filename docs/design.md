@@ -42,6 +42,19 @@ matters and why feeds rotate.
 - Each image is typeset alone first, and so is each article, so one bad file
   can't sink the issue. Images are shrunk to the screen and made greyscale.
 
+## Footnotes
+
+Turning pages on the tablet is slow, so notes are printed at the bottom of the
+page that mentions them, with the author's own numbering. A note over 250 words,
+or with an image, table or code block, would crowd out the article. It goes under
+"Longer notes" at the end instead, with links and page numbers both ways.
+
+`RemarkableFeed.Footnotes` recognises notes by their links, whatever the site's
+markup, plus two special cases: Easy Footnotes, which leaves its list out of
+feeds but keeps the text in each link's `title`, and plain `[1]` markers with a
+matching `[1] ...` paragraph. When notes can't be told apart, they stay where the
+author put them. Like code blocks, they are taken out before `readability` runs.
+
 ## Code blocks
 
 Floki's default parser drops the newlines in highlighted `<pre>` blocks, and
