@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example</title>
+  <entry>
+    <title type="html">Relative &amp;lt;links&amp;gt;</title>
+    <link rel="self" href="https://example.com/self"/>
+    <link rel="alternate" href="/posts/1"/>
+    <published>2026-11-10T00:00:00Z</published><updated>2026-12-01T00:00:00Z</updated>
+    <author><name>Bo Writer</name><uri>https://example.com/bo</uri></author>
+    <summary>Full text in summary, no content element.</summary>
+  </entry>
+  <entry>
+    <title>XHTML body</title>
+    <link href="posts/2"/>
+    <content type="xhtml"><div xmlns="http://www.w3.org/1999/xhtml"><p>One &lt; two <b>bold</b><br/>next</p></div></content>
+  </entry>
+</feed>

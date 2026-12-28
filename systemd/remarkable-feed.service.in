@@ -1,0 +1,16 @@
+[Unit]
+Description=Build and upload the daily reMarkable issue
+# Retries cover a network that isn't up yet after boot, and brief cloud outages.
+StartLimitIntervalSec=6h
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+WorkingDirectory=@DIR@
+Environment="PATH=@PATH@"
+Environment=MIX_ENV=prod
+ExecStart=@MIX@ feed.daily
+StandardInput=null
+TimeoutStartSec=30min
+Restart=on-failure
+RestartSec=15min

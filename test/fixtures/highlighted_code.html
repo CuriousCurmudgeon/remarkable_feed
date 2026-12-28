@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Adding up orders</title><style>pre { color: red }</style></head>
+<body>
+<header class="header"><nav><a href="/">Home</a> <a href="/blog/">Blog</a> <a href="/docs/">Docs</a></nav></header>
+<main><article class="prose">
+<h1>Adding up orders</h1>
+<p>A shop adds up its orders, and the first version of the code does so in a single pass over the list of items.</p>
+<p>Each step takes the result of the one before it, which keeps the function short, readable, and easy to change later on.</p>
+<p>The compiler reads the same function and complains, because one of the names is given a value that nothing ever uses.</p>
+<p>Warnings such as this one are laid out with care, and the blank lines and the indentation are part of the message.</p>
+<p>Comparison signs need escaping in HTML, so a block that holds them shows whether the text comes back unharmed.</p>
+<pre class="astro-code github-light" style="overflow-x: auto; white-space: pre-wrap;" tabindex="0" data-language="elixir"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">def</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> total(items)</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> do</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  items</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  |&gt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Enum.map(fn</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> item</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> -&gt;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    item.price</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> *</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> item.count</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  end)</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  |&gt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Enum.sum()</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">end</span></span></code></pre>
+<p>A shop adds up its orders, and the first version of the code does so in a single pass over the list of items.</p>
+<p>Each step takes the result of the one before it, which keeps the function short, readable, and easy to change later on.</p>
+<p>The compiler reads the same function and complains, because one of the names is given a value that nothing ever uses.</p>
+<p>Warnings such as this one are laid out with care, and the blank lines and the indentation are part of the message.</p>
+<p>Comparison signs need escaping in HTML, so a block that holds them shows whether the text comes back unharmed.</p>
+<h2 id="warnings">Reading warnings <a href="#warnings">#</a></h2>
+<pre class="astro-code github-light" style="overflow-x: auto; white-space: pre-wrap;" tabindex="0" data-language="plaintext"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">warning:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> unused</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> variable</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> &quot;x&quot;</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    x</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> =</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> 1</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">    ~</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">  lib/shop.ex:12:</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> Shop.total/1</span></span></code></pre>
+<p>A shop adds up its orders, and the first version of the code does so in a single pass over the list of items.</p>
+<p>Each step takes the result of the one before it, which keeps the function short, readable, and easy to change later on.</p>
+<p>The compiler reads the same function and complains, because one of the names is given a value that nothing ever uses.</p>
+<p>Warnings such as this one are laid out with care, and the blank lines and the indentation are part of the message.</p>
+<p>Comparison signs need escaping in HTML, so a block that holds them shows whether the text comes back unharmed.</p>
+<div class="highlight"><pre class="astro-code github-light" style="overflow-x: auto; white-space: pre-wrap;" tabindex="0" data-language="elixir"><code><span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">if</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> a</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> &lt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> b</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> &amp;&amp;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> c</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> &gt;</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> d</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> do</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">      &quot;deeply</span><span style="color:#6F42C1;--shiki-dark:#B392F0"> </span><span style="color:#6F42C1;--shiki-dark:#B392F0"> </span><span style="color:#6F42C1;--shiki-dark:#B392F0"> spaced&quot;</span></span>
+<span class="line"><span style="color:#6F42C1;--shiki-dark:#B392F0">end</span></span></code></pre></div>
+<p>A shop adds up its orders, and the first version of the code does so in a single pass over the list of items.</p>
+<p>Each step takes the result of the one before it, which keeps the function short, readable, and easy to change later on.</p>
+<p>The compiler reads the same function and complains, because one of the names is given a value that nothing ever uses.</p>
+<p>Warnings such as this one are laid out with care, and the blank lines and the indentation are part of the message.</p>
+<p>Comparison signs need escaping in HTML, so a block that holds them shows whether the text comes back unharmed.</p>
+</article></main>
+<footer class="footer"><p>Site footer</p><script>console.log("no")</script></footer>
+</body></html>
